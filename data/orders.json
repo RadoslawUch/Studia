@@ -1,0 +1,14 @@
+[
+  {
+    "order_id": "ORD-101",
+    "customer_email": "anna.nowak@example.com",
+    "amount": 149.99,
+    "currency": "PLN"
+  },
+  {
+    "order_id": "ORD-102",
+    "customer_email": "jan.kowalski@example.com",
+    "amount": 299.00,
+    "currency": "PLN"
+  }
+]
