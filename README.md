@@ -16,21 +16,16 @@ Skrypt `import_orders.py` odczytuje zamówienia z pliku `data/orders.json` i zap
 
 ## Uruchomienie krok po kroku
 
-1. Pobierz repozytorium i przejdź do folderu projektu:
-
-    git clone https://github.com/RadoslawUch/Studia.git
-    cd Studia
-
-2. Zainstaluj wymagane biblioteki:
+1. Zainstaluj wymagane biblioteki:
 
     pip install -r requirements.txt
 
-3. Utwórz plik `.env` na podstawie `.env.example` i wpisz w nim swoje dane połączenia do bazy oraz ścieżkę do pliku JSON:
+2. Utwórz plik `.env` na podstawie `.env.example` i wpisz w nim swoje dane połączenia do bazy oraz ścieżkę do pliku JSON:
 
     DATABASE_URL=postgresql://uzytkownik:haslo@localhost:5432/nazwa_bazy
     SOURCE_FILE=data/orders.json
 
-4. Utwórz w swojej bazie PostgreSQL tabelę `imported_orders` (jeśli jeszcze nie istnieje). Kolumna `order_id` musi być unikalna (`PRIMARY KEY` lub `UNIQUE`), aby działała aktualizacja istniejących zamówień:
+3. Utwórz w swojej bazie PostgreSQL tabelę `imported_orders` (jeśli jeszcze nie istnieje). Kolumna `order_id` musi być unikalna (`PRIMARY KEY` lub `UNIQUE`), aby działała aktualizacja istniejących zamówień:
 
     CREATE TABLE imported_orders (
         order_id VARCHAR(50) PRIMARY KEY,
@@ -39,7 +34,7 @@ Skrypt `import_orders.py` odczytuje zamówienia z pliku `data/orders.json` i zap
         currency VARCHAR(10) NOT NULL
     );
 
-5. Uruchom skrypt importujący:
+4. Uruchom skrypt importujący:
 
     py import_orders.py
 
